@@ -13,6 +13,8 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: unzip -q ./*.zip
+      - run: sed -i 's/188/189/g; s/All remaining 175/All remaining 176/' README.md
+        working-directory: Bettercord-Patches-main
       - run: python3 scripts/build.py
         working-directory: Bettercord-Patches-main
       - uses: actions/upload-artifact@v4
